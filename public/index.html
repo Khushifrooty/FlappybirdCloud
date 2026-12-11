@@ -112,22 +112,19 @@
         </div>
       </section>
 
-      <aside class="leaderboard-panel" aria-label="Local leaderboard">
+      <aside class="leaderboard-panel" aria-label="Global leaderboard">
         <div class="panel-header">
           <h2>LEADERBOARD</h2>
-          <span class="local-badge" title="Stored in this browser's localStorage only">LOCAL</span>
+          <span id="cloud-status-badge" class="status-badge offline" title="Firebase connection status">OFFLINE</span>
         </div>
-        <p class="panel-note">Top local runs saved in this browser.</p>
+        <p id="leaderboard-note" class="panel-note">Top 10 global pilots in real time.</p>
         <ol id="leaderboard-list" class="leaderboard-list">
-          <li class="leaderboard-empty">No runs yet. Set a score!</li>
+          <li class="leaderboard-empty">Connecting to leaderboard...</li>
         </ol>
-        <div class="panel-footer">
-          <button type="button" id="clear-scores-btn" class="btn-tiny danger-outline">RESET LOCAL SCORES</button>
-        </div>
       </aside>
     </main>
   </div>
 
-  <script src="game.js"></script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>

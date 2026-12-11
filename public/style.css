@@ -464,14 +464,24 @@ kbd {
   color: var(--accent-gold);
 }
 
-.local-badge {
-  background: #2c355b;
-  color: var(--accent-cyan);
-  border: 2px solid var(--accent-cyan);
+.status-badge {
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 1px;
   padding: 2px 7px;
+  border: 2px solid;
+}
+
+.status-badge.cloud {
+  background: #143322;
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.status-badge.offline {
+  background: #361d14;
+  color: var(--accent-orange);
+  border-color: var(--accent-orange);
 }
 
 .panel-note {
@@ -507,6 +517,11 @@ kbd {
 
 .leaderboard-item.top-1 {
   border-color: var(--accent-gold);
+}
+
+.leaderboard-item.is-self {
+  border-color: var(--accent-cyan);
+  background: #182742;
 }
 
 .lb-rank {
