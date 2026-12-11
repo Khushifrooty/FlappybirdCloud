@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node / Dependencies (if added later)
+node_modules/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+serviceAccountKey.json
+
+# Firebase / Build caches (if added later)
+.firebase/
+firebase-debug.log
+dist/

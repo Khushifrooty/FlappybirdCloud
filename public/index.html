@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pixel Flap — Retro Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-shell">
+    <header class="arcade-header">
+      <div class="brand">
+        <span class="brand-badge">ARCADE</span>
+        <h1>PIXEL FLAP</h1>
+      </div>
+      <div class="hud-controls">
+        <div class="pilot-pill" id="pilot-pill" title="Current player callsign">
+          <span class="pilot-label">PILOT:</span>
+          <span id="hud-nickname">---</span>
+          <button type="button" id="change-nick-btn" class="btn-tiny" aria-label="Change nickname">EDIT</button>
+        </div>
+        <div class="best-pill" title="Personal best score">
+          <span class="best-label">BEST:</span>
+          <span id="hud-best">0</span>
+        </div>
+        <button type="button" id="mute-btn" class="btn-icon" aria-label="Toggle sound" title="Toggle Sound (M)">
+          <span id="mute-icon">SFX: ON</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="arcade-main">
+      <section class="cabinet-frame" aria-label="Game viewport">
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="400" height="600"></canvas>
+
+          <!-- Nickname Entry Overlay -->
+          <div id="nickname-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="nick-title">
+            <div class="overlay-card">
+              <div class="card-tag">PLAYER SETUP</div>
+              <h2 id="nick-title">ENTER CALLSIGN</h2>
+              <p class="overlay-sub">Saved locally for your personal best &amp; leaderboard.</p>
+              <form id="nickname-form" novalidate>
+                <input
+                  type="text"
+                  id="nickname-input"
+                  maxlength="12"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="ACE_PILOT"
+                  aria-label="Player nickname"
+                />
+                <p id="nickname-error" class="form-error" aria-live="polite"></p>
+                <button type="submit" class="btn-arcade btn-primary">SAVE &amp; CONTINUE</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Start Screen Overlay -->
+          <div id="start-overlay" class="overlay hidden" role="region" aria-label="Start screen">
+            <div class="overlay-card">
+              <div class="card-tag">INSERT COIN</div>
+              <h2>READY TO FLY</h2>
+              <p class="overlay-sub">
+                Press <kbd>SPACE</kbd>, <kbd>↑</kbd>, or <strong>CLICK / TAP</strong> to flap.<br />
+                Speed increases as your score climbs!
+              </p>
+              <div class="milestone-preview">
+                <span class="medal-chip bronze">5+ Bronze</span>
+                <span class="medal-chip silver">15+ Silver</span>
+                <span class="medal-chip gold">30+ Gold</span>
+                <span class="medal-chip platinum">50+ Plat</span>
+              </div>
+              <button type="button" id="start-btn" class="btn-arcade btn-primary">START GAME</button>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="gameover-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+            <div class="overlay-card">
+              <div class="card-tag danger">CRASHED!</div>
+              <h2 id="gameover-title">GAME OVER</h2>
+
+              <div class="score-panel">
+                <div class="medal-slot">
+                  <div id="medal-badge" class="medal-badge none" aria-label="Earned medal">—</div>
+                  <div id="medal-name" class="medal-name">NO MEDAL</div>
+                </div>
+                <div class="score-stats">
+                  <div class="stat-row">
+                    <span class="stat-label">SCORE</span>
+                    <span id="final-score" class="stat-value">0</span>
+                  </div>
+                  <div class="stat-row">
+                    <span class="stat-label">BEST <span id="new-best-tag" class="new-best hidden">NEW!</span></span>
+                    <span id="final-best" class="stat-value">0</span>
+                  </div>
+                  <div id="next-milestone" class="next-milestone">Next medal at 5 pts</div>
+                </div>
+              </div>
+
+              <div class="overlay-actions">
+                <button type="button" id="restart-btn" class="btn-arcade btn-primary">PLAY AGAIN</button>
+                <button type="button" id="gameover-nick-btn" class="btn-arcade btn-secondary">CHANGE PILOT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cabinet-footer">
+          <span>CONTROLS: SPACE / ↑ / W / CLICK / TAP</span>
+          <span>M: MUTE</span>
+        </div>
+      </section>
+
+      <aside class="leaderboard-panel" aria-label="Local leaderboard">
+        <div class="panel-header">
+          <h2>LEADERBOARD</h2>
+          <span class="local-badge" title="Stored in this browser's localStorage only">LOCAL</span>
+        </div>
+        <p class="panel-note">Top local runs saved in this browser.</p>
+        <ol id="leaderboard-list" class="leaderboard-list">
+          <li class="leaderboard-empty">No runs yet. Set a score!</li>
+        </ol>
+        <div class="panel-footer">
+          <button type="button" id="clear-scores-btn" class="btn-tiny danger-outline">RESET LOCAL SCORES</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
